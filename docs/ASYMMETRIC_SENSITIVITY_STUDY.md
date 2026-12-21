@@ -1,15 +1,15 @@
-# Asymmetric Sensitivity Study: LAMQ-Calibrated SiliQuant on `Inkling-2-Mini` (`sm_86`)
+# Asymmetric Sensitivity Study: LAMQ-Calibrated Quant on `Inkling-2-Mini` (`sm_86`)
 
 > [!IMPORTANT]
 > **Honest Partial Gate Disclosure:** This four-arm controlled study reports a `30.76%` smaller headline footprint (`8.318 GB` vs `12.013 GB`), Passkey `40/40` on every evaluated arm, and a causal `+0.0648` GSM8K NLL advantage over a matched-byte inverted-sensitivity null. It also **falsifies** the aggressive 2-bit early-layer allocation: WikiText-2 degrades `+0.2104` NLL vs the uniform `Qing-2.0` baseline, missing the preregistered `<= +0.05` quality gate. All protocol deviations and scope limits are disclosed below. No power or energy efficiency claims are made in this document.
 
 ## 1. Question & Design
 
-Does **sensitivity-guided (asymmetric) bit allocation** protect reasoning quality at a matched byte budget, beyond what byte count alone explains? The study transfers the public LAMQ ([`shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB`](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB), snapshot `8d833b73a814b86928e26ca8ec9f26aead49a0c1`) depth/projection sensitivity profile into SiliQuant and tests it against three controls on [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (snapshot `c9d028302cd0f035fdf8e7e91f089a4ce94d2195`):
+Does **sensitivity-guided (asymmetric) bit allocation** protect reasoning quality at a matched byte budget, beyond what byte count alone explains? The study transfers the public LAMQ ([`shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB`](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-3.9-5.6GB), snapshot `8d833b73a814b86928e26ca8ec9f26aead49a0c1`) depth/projection sensitivity profile into Quant and tests it against three controls on [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (snapshot `c9d028302cd0f035fdf8e7e91f089a4ce94d2195`):
 
 * **Model:** `26.07B` text params (`26,065,933,824` exact), `24` physical layers, `12`-layer recurrent loop core `L6..L17` (`3` passes, `K=3`), `128` routed experts/layer top-`8`, `hidden = 2304`, `moe_inter = 1152`, vocab `200,058` (padded `201,024`).
 * **Hardware:** `NVIDIA GeForce RTX 3080 Laptop GPU (8 GiB, sm_86)` + `Intel Core i9-11900H`. Quality metrics only; throughput and energy are out of scope for this report.
-* **Calibration:** SiliQuant Lloyd-Max centroids calibrated strictly on `wikitext-2-raw-v1/validation` (disjoint from evaluation); the asymmetric arm follows the LAMQ sensitivity profile (protect `v_proj`/`o_proj`, late layers, and the `L18` passkey-memory (PKM) expert block).
+* **Calibration:** Quant Lloyd-Max centroids calibrated strictly on `wikitext-2-raw-v1/validation` (disjoint from evaluation); the asymmetric arm follows the LAMQ sensitivity profile (protect `v_proj`/`o_proj`, late layers, and the `L18` passkey-memory (PKM) expert block).
 * **Preregistration:** all arms, gates, and tolerances were fixed before execution; preregistration record SHA-256 `1f9fdf432d194783807fe2d98d9c694fc728c663bff96ee84845e7d609ad6460`. The executed null arm deviated in two disclosed ways (Section 6); the harness now enforces the preregistered widths for future runs.
 
 ## 2. Four-Arm Results (Numbers Exact)
@@ -17,8 +17,8 @@ Does **sensitivity-guided (asymmetric) bit allocation** protect reasoning qualit
 | Arm | Total Bytes (payload scope) | `bpw` | Ratio vs `Qing-2.0` | `WT2` (`T=2048`) NLL / PPL | `GSM8K` NLL | Passkey (`N=40`) | `ARC-Easy` (`N=64`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Arm 0: Native BF16/NVFP4/MXFP8 reference | `18,880,435,200` | `5.7947` | `1.5734x` | `2.0155` / `7.504` | `1.3614` | core-only scope | `85.94%` (`55/64`) |
-| Arm 1: Uniform SiliQuant (`Qing-2.0` baseline) | `11,999,476,128` | `3.6828` | `1.0000x` | `2.0479` / `7.752` | `1.3895` | `40/40` (imported seed-matched ref) | `82.81%` (`53/64`) |
-| Arm 2: LAMQ-calibrated asymmetric SiliQuant | `8,304,163,644` | `2.5487` | `0.6920x` | `2.2584` / `9.567` | `1.5339` | `40/40` | `79.69%` (`51/64`) |
+| Arm 1: Uniform Quant (`Qing-2.0` baseline) | `11,999,476,128` | `3.6828` | `1.0000x` | `2.0479` / `7.752` | `1.3895` | `40/40` (imported seed-matched ref) | `82.81%` (`53/64`) |
+| Arm 2: LAMQ-calibrated asymmetric Quant | `8,304,163,644` | `2.5487` | `0.6920x` | `2.2584` / `9.567` | `1.5339` | `40/40` | `79.69%` (`51/64`) |
 | Arm 3: Matched-byte inverted-sensitivity null | `8,301,067,068` | `2.5477` | `0.6918x` | `2.2529` / `9.515` | `1.5987` | core-only scope | `79.69%` (`51/64`) |
 
 **Headline footprint:** `12.013 GB` (`Qing-2.0` baseline) vs `8.318 GB` (LAMQ-calibrated arm) = **`-30.76%`** (decimal-GB artifact-level figures as reported in the study summary).

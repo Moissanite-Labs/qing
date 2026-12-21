@@ -119,9 +119,9 @@ make clean
 | Stack Layer | Component | Role in Qing 2.0 | Public Repository |
 | :--- | :--- | :--- | :--- |
 | **Qing Engine** | **Qing** | Bare-metal `sm_86` + `AVX-512`/`AVX2` `Inkling-2-Mini` engine & quantized KV ring | [`Moissanite-Labs/qing`](https://github.com/Moissanite-Labs/qing) |
-| **Gemma-4 Reference** | **SiliGemma** | Bare-metal `sm_86` Gemma-4 engine & `[16, 11, 4]` toolkit | [`Moissanite-Labs/siligemma`](https://github.com/Moissanite-Labs/siligemma) |
-| **Lattice Quantization & ECC** | **SiliQuant** | `[16, 11, 4]` Extended Hamming `A_16` + `Block-H4` / `Had.16.3` quantization | [`Moissanite-Labs/siliquant`](https://github.com/Moissanite-Labs/siliquant) |
-| **Bare-Metal Silicon Kernels** | **SiliKernels** | Zero-spill Ampere `sm_86` & Intel `AVX-512`/`AVX2` primitives | [`Moissanite-Labs/silikernels`](https://github.com/Moissanite-Labs/silikernels) |
+| **Gemma-4 Reference** | **Gemma** | Bare-metal `sm_86` Gemma-4 engine & `[16, 11, 4]` toolkit | [`Moissanite-Labs/gemma`](https://github.com/Moissanite-Labs/gemma) |
+| **Lattice Quantization & ECC** | **Quant** | `[16, 11, 4]` Extended Hamming `A_16` + `Block-H4` / `Had.16.3` quantization | [`Moissanite-Labs/quant`](https://github.com/Moissanite-Labs/quant) |
+| **Bare-Metal Silicon Kernels** | **Kernels** | Zero-spill Ampere `sm_86` & Intel `AVX-512`/`AVX2` primitives | [`Moissanite-Labs/kernels`](https://github.com/Moissanite-Labs/kernels) |
 | **Compiler Provenance** | **HoloEmit** | Cross-repo verified zero-spill kernel-emitter reference (separate repository; Qing 2.0 itself is verified via `verify_silqing.py`, C11/`ASan`/`UBSan`, and `sm_86` SASS audits, not Lean-certified here) | [`Moissanite-Labs/holoemit`](https://github.com/Moissanite-Labs/holoemit) |
-| **Metrology & Telemetry** | **SiliSense** | Pure-stdlib silicon physics metrology & canary telemetry | [`Moissanite-Labs/silisense`](https://github.com/Moissanite-Labs/silisense) |
+| **Metrology & Telemetry** | **Sense** | Pure-stdlib silicon physics metrology & canary telemetry | [`Moissanite-Labs/sense`](https://github.com/Moissanite-Labs/sense) |
 | **Verification Harness** | **Aletheia** | Isolated execution parity, mutation auditing, & safety scanning | [`Foundation-0/aletheia`](https://github.com/Foundation-0/aletheia) |
