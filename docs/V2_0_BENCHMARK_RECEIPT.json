@@ -152,8 +152,8 @@
     "gate_5_hygiene_offline": true,
     "overall_status": "HONEST_PARTIAL_KILL_GATE_DISCLOSURE"
   },
-  "github_repo": "https://github.com/Moissanite-Labs/silqing",
-  "huggingface_repo": "https://huggingface.co/ahrazzle/Silqing-2.0",
+  "github_repo": "https://github.com/Moissanite-Labs/qing",
+  "huggingface_repo": "https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs",
   "nvml_benchmarks": {
     "b16_k3_default_kv": {
       "avg_sm_clock_mhz": 1377.3,
