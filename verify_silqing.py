@@ -38,7 +38,7 @@ ENERGY_DISCLAIMER = (
 EXPECTED_SLQI_SHA256 = "87457ec564907865a9a1ec49711c2e3a36d0451eaad814fd36768b44a3a0b1bf"
 EXPECTED_SLQI_BYTES = 12067738528
 EXPECTED_CONFIG_SHA256 = "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
-EXPECTED_HF_URL = "https://huggingface.co/ahrazzle/Silqing-2.0"
+EXPECTED_HF_URL = "https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs"
 
 README_POWER_CLAIM_RE = re.compile(
     r"(?:\b\d+(?:\.\d+)?\s*(?:J/tok|tok/J|Wh)\b|\b(?:Avg|Peak)\s+Power\s*\(`?W`?\))",
@@ -129,7 +129,7 @@ def _validate_receipt_and_readme(receipt: dict[str, Any], readme_txt: str) -> di
         _require(int(arm.get("kirchhoff_imbalance", 1)) == 0, "BAD_KIRCHHOFF", f"Non-zero Kirchhoff on {arm_name}")
         _require(int(arm.get("dyn_vram_delta_bytes", 1)) == 0, "BAD_DYN_VRAM", f"Non-zero dyn VRAM on {arm_name}")
 
-    _require(EXPECTED_HF_URL in readme_txt, "README_HF_LINK", "README missing HF Silqing-2.0 link")
+    _require(EXPECTED_HF_URL in readme_txt, "README_HF_LINK", "README missing HF Inkling-2-Mini KVQuant v2 (mlabs) link")
     _require(ENERGY_CONTROL_TAG in readme_txt, "README_UNCONTROLLED_TAG", "README missing UNCONTROLLED_LAPTOP_NOT_CLAIMED marker")
     _require("HF_UPLOAD_CHECKLIST.md" in readme_txt, "README_CHECKLIST_LINK", "README missing HF checklist link")
     _require(
