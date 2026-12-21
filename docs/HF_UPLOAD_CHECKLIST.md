@@ -1,6 +1,6 @@
 # Hugging Face Release & Download-Tracking Checklist
 
-Every bare-metal (`custom-cuda`) Hugging Face release paired with `Moissanite-Labs/silqing` (including [`ahrazzle/Silqing`](https://huggingface.co/ahrazzle/Silqing) and [`ahrazzle/Silqing-2.0`](https://huggingface.co/ahrazzle/Silqing-2.0)) MUST satisfy the following pre-upload and post-upload gates:
+Every bare-metal (`custom-cuda`) Hugging Face release paired with `Moissanite-Labs/silqing` (including [`ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs`](https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-CUDA-sm86-AVX512-v1-mlabs) and [`ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs`](https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs)) MUST satisfy the following pre-upload and post-upload gates:
 
 1. **Root `config.json` from Day One:** Include a valid root `config.json` (e.g., exact copy of `thinkingmachines/Inkling-2-Mini/config.json`, `2,722 B`, SHA-256 `a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2`) in the staging tree **before** generating `SHA256SUMS` and `silqing_verification_receipt.json["file_sha256"]`. Hugging Face Hub activates `trackDownloads: true` only when a root config is present and never backfills downloads recorded prior to its upload.
 2. **Complete `SHA256SUMS` Coverage:** Cover `config.json`, `README.md`, `LICENSE`, `NOTICE_UPSTREAM_LICENSE.txt`, `.slqi` weights, tokenizer assets, and verification receipts in `SHA256SUMS` (`sha256sum -c SHA256SUMS` 100% `OK`).

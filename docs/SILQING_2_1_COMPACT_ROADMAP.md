@@ -1,7 +1,7 @@
-# Silqing-2.1-Compact: Implementation Roadmap
+# Qing 2.1 Compact: Implementation Roadmap
 
 > [!IMPORTANT]
-> This is a **falsifiable engineering plan**, not a result. It converts the findings of the [asymmetric sensitivity study](ASYMMETRIC_SENSITIVITY_STUDY.md) into an exact bit-allocation specification, a byte budget, an integration plan for the existing engine, and pre-registered acceptance gates. If any gate in Section 5 fails, the configuration does not ship under the `Silqing-2.1-Compact` name and the negative result is published instead. No power or energy efficiency claims are made in this document.
+> This is a **falsifiable engineering plan**, not a result. It converts the findings of the [asymmetric sensitivity study](ASYMMETRIC_SENSITIVITY_STUDY.md) into an exact bit-allocation specification, a byte budget, an integration plan for the existing engine, and pre-registered acceptance gates. If any gate in Section 5 fails, the configuration does not ship under the `Qing 2.1 Compact` name and the negative result is published instead. No power or energy efficiency claims are made in this document.
 
 ## 1. Motivation (Measured, Not Assumed)
 
@@ -11,7 +11,7 @@ The four-arm controlled study in [`ASYMMETRIC_SENSITIVITY_STUDY.md`](ASYMMETRIC_
 2. **2-bit early layers are falsified.** Allocating `2-bit` experts over `L0..L17` degraded WikiText-2 by `+0.2104` NLL (`2.2584` vs `2.0479` uniform baseline; gate `<= +0.05`) and GSM8K by `+0.1444` NLL. The study arm reached only `8,304,163,644 B` (`2.5487 bpw`) by spending too little exactly where perplexity is most sensitive.
 3. **Retrieval survives aggressive compression when `L18` is protected.** Passkey scored `40/40` on the asymmetric arm at `2.5487 bpw` with the `L18` PKM block held at `4-bit`.
 
-`Silqing-2.1-Compact` therefore keeps every causally validated protection, repairs the one falsified choice (early layers), and spends the recovered bytes against a hard `<= 9.5 GB` ceiling.
+`Qing 2.1 Compact` therefore keeps every causally validated protection, repairs the one falsified choice (early layers), and spends the recovered bytes against a hard `<= 9.5 GB` ceiling.
 
 ## 2. Layer-Wise Bit-Allocation Specification (Normative)
 
@@ -85,7 +85,7 @@ If the primary specification fails a quality gate, exactly one variable changes 
 
 ## 5. Falsifiable Acceptance Gates
 
-All quality gates use the study protocol unchanged (same calibration split `wikitext-2-raw-v1/validation`, same eval sets, sizes, and seeds) against the uniform `Silqing-2.0` baseline values (WikiText-2 NLL `2.0479`, GSM8K NLL `1.3895`). Every gate must pass; there is no partial-pass release.
+All quality gates use the study protocol unchanged (same calibration split `wikitext-2-raw-v1/validation`, same eval sets, sizes, and seeds) against the uniform `Qing 2.0` baseline values (WikiText-2 NLL `2.0479`, GSM8K NLL `1.3895`). Every gate must pass; there is no partial-pass release.
 
 | Gate | Criterion (exact) | Fails if |
 | :--- | :--- | :--- |
@@ -105,7 +105,7 @@ Gate F6 deliberately requires **both** causal legs: the study passed only the GS
 
 ### 6.1 Arena and descriptors ([`silqing_arena.hpp`](../silqing_arena.hpp))
 
-1. Add `WireVariant::ASYM_COMPACT_21` alongside the existing variants; existing variants and their `static_assert` wire totals are untouched, so `Silqing-2.0` containers keep validating bit-for-bit.
+1. Add `WireVariant::ASYM_COMPACT_21` alongside the existing variants; existing variants and their `static_assert` wire totals are untouched, so `Qing 2.0` containers keep validating bit-for-bit.
 2. Generalize expert sizing: replace the two-cost (`L0..19` / `L20..23`) selection in the descriptor builder with a per-layer cost lookup driven by the bit-width table (Section 6.2), covering the four expert tiers in Section 2.1. `SilqiExpertSlotDesc.bpw_mode` gains explicit codes for `2-bit g=256` (`33/16 bpw`) and `4-bit g=128` (`33/8 bpw`); unknown codes fail validation.
 3. Add per-expert byte constants for the new tiers next to `EXPERT_30BPW_BYTES` / `EXPERT_3125BPW_SOA_BYTES` / `EXPERT_45BPW_G32_BYTES`, each guarded by a `static_assert` against `EXPERT_SINGLE_PARAMS * bpw / 8`.
 4. Extend `validate_slqi_runtime_contract` to re-derive every expert bank offset from the table, check Kirchhoff byte balance over the whole container, and return a new fail-closed `ValidationError` on any table/descriptor disagreement. Hot-slot derivation (`SilqingArenaLayout`) must consume the per-layer costs so `L18` experts (largest per slot) cannot silently overrun the VRAM cap.
